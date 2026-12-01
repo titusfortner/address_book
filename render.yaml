@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: address-book
+    runtime: ruby
+    plan: free
+    buildCommand: bundle install
+    startCommand: bin/rails db:prepare && bin/rails server
+    healthCheckPath: /up
+    domains:
+      - a.testaddressbook.com
+    envVars:
+      - key: RAILS_ENV
+        value: production
+      - key: BUNDLE_WITHOUT
+        value: development:test
+      - key: SECRET_KEY_BASE
+        generateValue: true
